@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", serif;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to right, #e2e2e2, #c9d6ff);
+    color: #333;
+    padding-top: 80px;
+    background-image: url('bg-img.jpg');
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55); /* adjust darkness */
+    z-index: -1;
+}
+header {
+    color: white;
+    padding: 15px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.logo i {
+    margin-right: 15px;
+    font-size: 1.9em;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.logo h1 {
+    font-size: 1.5em;
+    margin: 0;
+    display: inline-flex;
+    gap: 0.25em;
+    animation: bounce 2s infinite ease-in-out;
+    animation-delay: 0.2s;
+}
+.logo h1 .word-bounce {
+    display: inline-block;
+    white-space: nowrap;
+    animation: bounce 2s infinite ease-in-out;
+}
+.logo h1 .title-word {
+    color: #ffc107;
+}
+.logo h1 .word-bounce:nth-child(1) { 
+    animation-delay: 0s; 
+}
+.logo h1 .word-bounce:nth-child(2) { 
+    animation-delay: 0.1s; /* Slight delay for the second word */
+}
+.logo h1 .word-bounce:nth-child(3) { 
+    animation-delay: 0.2s; /* Further delay for the third word */
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-5px);
+    }
+    60% {
+        transform: translateY(-3px);
+    }
+}
+
+
+.container{
+    margin: 0 15px;
+}
+@keyframes fadeSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+@keyframes fadeOut {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(20) scale(0.97);
+    }
+}
+
+.form-box {
+    animation: fadeOut 0.5s ease forwards;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+    display: none;
+}
+.form-box.active {
+    animation: fadeSlide 0.5s ease forwards;
+    opacity: 1;
+    pointer-events: auto;
+    display: block;
+}
+h2 {
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: bottom;
+    color: white;
+}
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    backdrop-filter: blur(10px);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    outline: none;
+    font-size: 16px;
+    color: black;
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: rgb(15, 36, 94);
+    backdrop-filter: blur(6px);
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: 0.5s;
+}
+button:hover {
+    background: rgba(116, 148, 236, 0.85);
+}
+p {
+    font-size: 14.5px;
+    text-align: center;
+    margin-bottom: 10px;
+    color: white;;
+}
+p a {
+    color: white;
+    text-decoration: none;
+}
+p a:hover {
+    color: rgb(15, 36, 94);
+}
+.error-message {
+    padding: 12px;
+    background: #f8d7da;
+    border-radius: 6px;
+    font-size: 16px;
+    color: #a42834;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* ===== FORGOT & RESET PASSWORD STYLING ===== */
+.forgot-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeSlideUp .9s ease forwards;
+}
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+.forgot-container h2 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeIn .8s ease forwards .3s;
+}
+@keyframes fadeIn {
+    0% { 
+        opacity: 0; 
+    }
+    100% { 
+        opacity: 1; 
+    }
+}
+
+.success-message {
+    padding: 12px;
+    background: #d4edda;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #155724;
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeIn .8s ease forwards .4s;
+}
+
+/* Make forgot page centered same as login */
+.forgot-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+footer {
+    text-align: center;
+    padding: 10px;
+    color: #333;
+    font-size: 0.9em;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+footer p {
+    margin: 3px 0;
+}
+
+/* MOBILE RESPONSIVE STYLES */
+@media (max-width: 768px) {
+
+    body {
+        padding: 0;
+        margin: 0;
+    }
+
+    header {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .logo {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .form-box {
+        width: 100%;
+        max-width: 380px;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .form-box h2 {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .form-box input,
+    .form-box select {
+        width: 100%;
+        font-size: 16px;
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .form-box button {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .form-box p {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    footer {
+        text-align: center;
+        font-size: 13px;
+        padding: 15px;
+    }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 480px) {
+
+    .logo h1 {
+        font-size: 18px;
+    }
+
+    .form-box {
+        padding: 15px;
+    }
+
+    .form-box h2 {
+        font-size: 20px;
+    }
+}

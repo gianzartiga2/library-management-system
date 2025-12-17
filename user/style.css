@@ -1,0 +1,290 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* ===== DASHBOARD LAYOUT ===== */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 260px;
+    background: #1f2937;
+    color: #fff;
+    padding: 25px 20px;
+}
+
+.user-info {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.user-info h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.user-role {
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+/* ===== NAVIGATION ===== */
+.main-nav ul {
+    list-style: none;
+}
+
+.main-nav ul li {
+    margin-bottom: 12px;
+}
+
+.main-nav ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #d1d5db;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.main-nav ul li a:hover,
+.main-nav ul li a.active {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* ===== LOGOUT ===== */
+.logout-section {
+    margin-top: auto;
+}
+
+.logout-btn {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: #ef4444;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+}
+
+/* ===== MAIN CONTENT ===== */
+.content {
+    flex: 1;
+    padding: 30px 40px;
+}
+
+.content h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.content p {
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+/* ===== CARDS ===== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+.card p {
+    font-size: 15px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    background: #f4f6f9;
+}
+
+.main-content h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.browse-books {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.book-card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    border-radius: 10px;
+    background: #f9f9f9;
+}
+
+.book-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.available { color: green; font-weight: bold; }
+.unavailable { color: red; font-weight: bold; }
+
+.borrow-btn {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.borrow-btn:hover {
+    background: #0056b3;
+}
+
+/* ===== BORROW TABLE ===== */
+.borrow-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.borrow-table thead {
+    background: #1f2937;
+}
+
+.borrow-table thead th {
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.borrow-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.borrow-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.borrow-table tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+.borrow-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== RETURN BUTTON ===== */
+.btn-return {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #16a34a;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+.btn-return:hover {
+    background: #15803d;
+}
+
+/* ===== SUCCESS MESSAGE ===== */
+.success-msg {
+    margin: 15px 0;
+    padding: 10px 14px;
+    background: #dcfce7;
+    color: #166534;
+    border-left: 5px solid #22c55e;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.profile-form {
+    max-width: 400px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.profile-form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.profile-form input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+.profile-form button {
+    margin-top: 15px;
+    padding: 10px;
+    width: 100%;
+    background: #4CAF50;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.success-msg {
+    color: green;
+    margin-bottom: 15px;
+}
